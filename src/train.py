@@ -4,12 +4,15 @@ from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score 
 import pickle
+from preprocess import clean_text
 
 #load dataset
 df=pd.read_csv("data\\spam.csv",encoding="latin-1")
 df=df[['v1','v2']]
 df.columns=['label','message']
 df['label']=df['label'].map({'ham':0,'spam':1})
+#Applying preprocessing
+df['message']=df['message'].apply(clean_text)
 
 #vectorize text
 vectorizer=TfidfVectorizer()
